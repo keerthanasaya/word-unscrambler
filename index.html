@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LexiSolver - Word Unscrambler & Dictionary</title>
+    <meta name="description" content="Unscramble jumbled words and search definitions instantly with LexiSolver. A premium word solver.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Decorative background elements -->
+    <div class="decorations">
+        <div class="decor-blob blob-1"></div>
+        <div class="decor-blob blob-2"></div>
+    </div>
+
+    <!-- Header -->
+    <header>
+        <h1>Lexi<span>Solver</span></h1>
+        <div class="subtitle">Enter jumbled letters to find meaningful words and their definitions.</div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- Left Column: Input and Results -->
+        <div class="left-column" style="display: flex; flex-direction: column; gap: 2rem; width: 100%;">
+            <!-- Input Card -->
+            <section class="glass-container input-panel">
+                <div class="input-group">
+                    <label for="letters-input">Jumbled Letters</label>
+                    <div class="input-wrapper">
+                        <input type="text" id="letters-input" placeholder="Type letters (e.g. oetmtle)" maxlength="15" autocomplete="off" spellcheck="false">
+                        <button id="clear-btn" class="clear-btn" title="Clear input">&times;</button>
+                    </div>
+                </div>
+
+                <button id="solve-btn" class="btn-primary">
+                    <span class="btn-text">Unscramble Letters</span>
+                    <span class="spinner" id="btn-spinner"></span>
+                </button>
+
+                <div id="error-box" class="alert-error">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="12"></line><line x1="12" y1="16" x2="12.01" y2="16"></line></svg>
+                    <span id="error-message">Error message goes here</span>
+                </div>
+
+                <div class="info-text">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+                    <span>Unscrambles up to 15 letters. Click any resolved word to view its definition.</span>
+                </div>
+            </section>
+
+            <!-- Results Card -->
+            <section id="results-section" class="glass-container results-panel" style="display: none;">
+                <div class="results-header">
+                    <h2>Resolved Words</h2>
+                    <div class="stats-badge" id="results-stats">0 words found in 0ms</div>
+                </div>
+
+                <!-- Exact Matches -->
+                <div id="exact-group" class="word-group" style="display: none;">
+                    <div class="word-group-title">Exact Anagrams (Uses All Letters)</div>
+                    <div id="exact-words" class="word-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Sub-Words Matches -->
+                <div id="subwords-group" class="word-group" style="display: none;">
+                    <div class="word-group-title">Sub-anagrams (Shorter Words)</div>
+                    <div id="subwords-words" class="word-grid">
+                        <!-- Filled by JS -->
+                    </div>
+                </div>
+
+                <!-- Fallback No Results -->
+                <div id="no-results-box" class="no-results" style="display: none;">
+                    <p>No valid English words can be formed from those letters.</p>
+                </div>
+            </section>
+        </div>
+
+        <!-- Right Column: Dictionary Panel -->
+        <section id="meaning-section" class="glass-container meaning-panel empty">
+            <div id="meaning-placeholder">
+                <div class="meaning-panel-icon">📖</div>
+                <h3>Word Definition</h3>
+                <p style="margin-top: 0.5rem; font-size: 0.9rem;">Click any solved word badge to view its dictionary definition, pronunciation, and usage.</p>
+            </div>
+            
+            <div id="meaning-content" style="display: none; width: 100%;">
+                <!-- Filled dynamically by JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- App Script -->
+    <script src="app.js"></script>
+</body>
+</html>
